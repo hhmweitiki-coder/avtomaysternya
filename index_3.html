@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Автомайстерня: діагностика, ремонт і технічне обслуговування авто. Послуги, етапи роботи та запис на діагностику.">
+<title>Автомайстерня</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap">
+<style>
+/* Концепція: гаражна вивіска. Темні смуги з жовтим акцентом, світлі секції для читання. */
+:root {
+  --bg: #EDEEEC;
+  --fg: #11161C;
+  --muted: #4A525B;
+  --card: #F7F7F5;
+  --line: #CDD1D1;
+  --line-strong: #B9BDBD;
+  --accent: #F2B705;
+  --on-accent: #11161C;
+  --band: #11161C;
+  --band-fg: #E8EAEB;
+  --band-strong: #FFFFFF;
+  --band-muted: #B4BBC1;
+  --band-line: #2B343D;
+  --footer: #0B0F13;
+  --footer-fg: #8A939B;
+  --field: #FFFFFF;
+  --field-line: #8F9699;
+  --focus: #2563EB;
+  --display: Oswald, "Arial Narrow", Impact, sans-serif;
+  --text: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12171C; --fg: #E8EAEB; --muted: #A9B0B6; --card: #1A2027; --line: #2B343D; --line-strong: #3A444D;
+    --band: #0A0D10; --band-line: #232B33; --footer: #06080A; --field: #0F1418; --field-line: #5A646D; --focus: #6EA2FF;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12171C; --fg: #E8EAEB; --muted: #A9B0B6; --card: #1A2027; --line: #2B343D; --line-strong: #3A444D;
+  --band: #0A0D10; --band-line: #232B33; --footer: #06080A; --field: #0F1418; --field-line: #5A646D; --focus: #6EA2FF;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--text); font-size: 16px; line-height: 1.55; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 10; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+h1, h2, h3, p { margin: 0; }
+
+.w { width: 100%; max-width: 1160px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.display { font-family: var(--display); text-transform: uppercase; }
+
+/* Шапка */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+.top .w { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding-block: 14px; }
+.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: var(--display); font-size: 24px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.logo i { display: block; width: 18px; height: 18px; background: var(--accent); border: 3px solid var(--fg); }
+.nav { display: flex; flex-wrap: wrap; gap: 6px 26px; font-size: 15px; font-weight: 500; }
+.nav a { text-decoration: none; padding-block: 6px; }
+.nav a:hover { text-decoration: underline; }
+.top-phone { font-family: var(--display); font-size: 20px; font-weight: 600; letter-spacing: .03em; }
+
+/* Кнопки */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border: 0; border-radius: 2px; background: var(--accent); color: var(--on-accent); font-family: var(--display); font-size: 18px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; cursor: pointer; }
+.btn:hover { filter: brightness(.92); }
+.btn.ghost { background: transparent; color: var(--band-strong); border: 2px solid #5A646D; }
+.btn.ghost:hover { filter: none; border-color: var(--band-strong); }
+.btn.dark { background: transparent; color: var(--fg); border: 2px solid var(--fg); min-height: 48px; font-size: 16px; padding: 0 24px; }
+
+/* Герой */
+.hero { background: var(--band); color: var(--band-fg); }
+.hero .w { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; padding-block: 72px 80px; }
+.hero-copy { flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+.hero h1 { font-size: clamp(38px, 7vw, 64px); line-height: 1.04; font-weight: 700; letter-spacing: .01em; color: var(--band-strong); text-wrap: balance; }
+.hero p { max-width: 560px; font-size: 18px; line-height: 1.6; color: var(--band-muted); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.hero-art { flex: 0 1 360px; min-width: 0; display: flex; justify-content: center; }
+.hero-art svg { width: 100%; max-width: 360px; height: auto; }
+.stripe { height: 12px; background: repeating-linear-gradient(-45deg, var(--accent) 0 14px, var(--band) 14px 28px); }
+
+/* Секції */
+.sec { padding-block: 88px; }
+.sec h2 { font-size: clamp(32px, 5vw, 44px); line-height: 1.05; font-weight: 600; letter-spacing: .02em; }
+.sec-head { display: flex; flex-direction: column; gap: 12px; margin-bottom: 40px; }
+.sec-head p { max-width: 620px; font-size: 17px; color: var(--muted); }
+.dark-band { background: var(--band); color: var(--band-fg); }
+.dark-band h2, .dark-band h3 { color: var(--band-strong); }
+
+/* Послуги */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px; }
+.card { display: flex; flex-direction: column; gap: 12px; padding: 28px; background: var(--card); border: 1px solid var(--line); border-radius: 2px; }
+.card h3 { font-size: 24px; line-height: 1.1; font-weight: 600; letter-spacing: .03em; }
+.card p { color: var(--muted); }
+.price { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); font-family: var(--display); font-size: 20px; font-weight: 500; letter-spacing: .02em; }
+
+/* Етапи */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 32px; }
+.step { display: flex; flex-direction: column; gap: 12px; padding-top: 20px; border-top: 2px solid var(--accent); }
+.step b { font-family: var(--display); font-size: 56px; line-height: 1; font-weight: 600; color: var(--accent); }
+.step h3 { font-family: var(--text); font-size: 20px; line-height: 1.25; font-weight: 600; text-transform: none; letter-spacing: 0; }
+.step p, .promise p { color: var(--band-muted); }
+.promises { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 32px; margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--band-line); }
+.promise { display: flex; gap: 16px; align-items: flex-start; }
+.promise i { flex: none; display: block; width: 12px; height: 12px; margin-top: 7px; background: var(--accent); }
+.promise div { display: flex; flex-direction: column; gap: 6px; }
+.promise strong { font-size: 18px; line-height: 1.3; font-weight: 600; color: var(--band-strong); }
+
+/* Симптоми */
+.signs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 0 40px; }
+.sign { display: flex; flex-direction: column; gap: 6px; padding: 24px 0; border-top: 1px solid var(--line-strong); }
+.sign strong { font-size: 18px; line-height: 1.3; font-weight: 600; }
+.sign p { color: var(--muted); }
+
+/* Запис і контакти */
+.book .w { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 56px; padding-block: 88px; }
+.contact { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 32px; }
+.contact .lead { max-width: 460px; font-size: 17px; color: var(--band-muted); margin-top: 12px; }
+.facts { display: flex; flex-direction: column; border-bottom: 1px solid var(--band-line); }
+.fact { display: flex; flex-direction: column; gap: 4px; padding: 18px 0; border-top: 1px solid var(--band-line); }
+.fact span { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.fact div { font-size: 18px; line-height: 1.4; color: var(--band-strong); overflow-wrap: anywhere; }
+.fact .tel { font-family: var(--display); font-size: 26px; font-weight: 500; letter-spacing: .02em; }
+.form-card { flex: 1 1 400px; min-width: 0; padding: 32px; background: var(--card); color: var(--fg); border-radius: 2px; }
+.form-card h3 { font-size: 28px; line-height: 1.1; font-weight: 600; letter-spacing: .03em; color: var(--fg); }
+form { display: flex; flex-direction: column; gap: 20px; }
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field label { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.field input, .field select { width: 100%; min-height: 48px; padding: 0 14px; border: 1px solid var(--field-line); border-radius: 2px; background: var(--field); color: var(--fg); font-family: var(--text); font-size: 16px; }
+.field .err { display: none; font-size: 14px; color: #C2410C; }
+:root[data-theme="dark"] .field .err { color: #FDA477; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .field .err { color: #FDA477; } }
+.field.bad .err { display: block; }
+.field.bad input { border-color: #C2410C; }
+.fine { font-size: 14px; line-height: 1.5; color: var(--muted); }
+.done { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.done p { font-size: 17px; color: var(--muted); }
+
+/* Підвал */
+.foot { background: var(--footer); color: var(--footer-fg); font-size: 14px; }
+.foot .w { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-block: 28px; padding-bottom: max(28px, env(safe-area-inset-bottom, 0px)); }
+.foot .brand { font-family: var(--display); font-size: 18px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #E8EAEB; }
+.foot a { color: #E8EAEB; }
+
+@media (max-width: 640px) {
+  .sec { padding-block: 64px; }
+  .book .w { padding-block: 64px; gap: 40px; }
+  .hero .w { padding-block: 48px 56px; gap: 36px; }
+  .form-card { padding: 24px 20px; }
+  .card { padding: 24px; }
+  html { scroll-padding-top: 84px; }
+  .top .w { padding-block: 10px; gap: 4px 16px; }
+  .logo { font-size: 18px; gap: 10px; }
+  .logo i { width: 14px; height: 14px; border-width: 2px; }
+  .nav { flex-wrap: nowrap; gap: 20px; width: 100%; overflow-x: auto; font-size: 14px; scrollbar-width: none; white-space: nowrap; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { padding-block: 4px; }
+  .top-phone { display: none; }
+}
+</style>
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="w">
+    <a class="logo" href="#top"><i aria-hidden="true"></i>Автомайстерня</a>
+    <nav class="nav" aria-label="Розділи сайту">
+      <a href="#poslugy">Послуги</a>
+      <a href="#etapy">Як ми працюємо</a>
+      <a href="#symptomy">Коли до майстра</a>
+      <a href="#kontakty">Контакти</a>
+    </nav>
+    <span class="top-phone">[+380 XX XXX XX XX]</span>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="w">
+      <div class="hero-copy">
+        <div class="eyebrow">Діагностика · Ремонт · Технічне обслуговування</div>
+        <h1 class="display">Чесна діагностика. Ремонт без сюрпризів у чеку.</h1>
+        <p>Спочатку з’ясовуємо, що з авто, потім називаємо ціну й терміни. Роботи починаємо лише після вашого «так».</p>
+        <div class="hero-actions">
+          <a class="btn" href="#zapys">Записатися на діагностику</a>
+          <a class="btn ghost" href="#poslugy">Послуги</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <svg viewBox="0 0 360 360" role="img" aria-label="Стрілочний індикатор діагностики">
+          <circle cx="180" cy="180" r="160" fill="none" stroke="#2B343D" stroke-width="2"></circle>
+          <path d="M67.4 245 A130 130 0 1 1 292.6 245" fill="none" stroke="#2B343D" stroke-width="10" stroke-linecap="round"></path>
+          <path d="M67.4 245 A130 130 0 0 1 283.5 101.4" fill="none" stroke="#F2B705" stroke-width="10" stroke-linecap="round"></path>
+          <g stroke="#8A939B" stroke-width="3" stroke-linecap="round">
+            <line x1="83" y1="236" x2="72.6" y2="242"></line>
+            <line x1="68" y1="180" x2="56" y2="180"></line>
+            <line x1="83" y1="124" x2="72.6" y2="118"></line>
+            <line x1="124" y1="83" x2="118" y2="72.6"></line>
+            <line x1="180" y1="68" x2="180" y2="56"></line>
+            <line x1="236" y1="83" x2="242" y2="72.6"></line>
+            <line x1="277" y1="124" x2="287.4" y2="118"></line>
+            <line x1="292" y1="180" x2="304" y2="180"></line>
+            <line x1="277" y1="236" x2="287.4" y2="242"></line>
+          </g>
+          <line x1="180" y1="180" x2="244.3" y2="103.4" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"></line>
+          <circle cx="180" cy="180" r="12" fill="#F2B705"></circle>
+          <text x="180" y="285" text-anchor="middle" font-family="Oswald, Arial Narrow, sans-serif" font-size="16" letter-spacing="3" fill="#A9B0B6">ДІАГНОСТИКА</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+  <div class="stripe" aria-hidden="true"></div>
+
+  <section class="sec" id="poslugy">
+    <div class="w">
+      <div class="sec-head">
+        <h2 class="display">Послуги</h2>
+        <p>Точну вартість називаємо після огляду, коли бачимо стан авто. Ціни «від» — орієнтир для більшості легкових авто.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3 class="display">Комп’ютерна діагностика</h3>
+          <p>Зчитуємо помилки, перевіряємо датчики та живлення. Ви отримуєте зрозумілий перелік проблем із пріоритетами.</p>
+          <div class="price">від [ЦІНА] ₴</div>
+        </article>
+        <article class="card">
+          <h3 class="display">Ходова частина</h3>
+          <p>Стукіт у підвісці, вібрація на швидкості, нерівномірний знос шин. Міняємо важелі, сайлентблоки, амортизатори, ступичні підшипники.</p>
+          <div class="price">від [ЦІНА] ₴</div>
+        </article>
+        <article class="card">
+          <h3 class="display">Двигун і трансмісія</h3>
+          <p>Ремонт двигуна, заміна ременя або ланцюга ГРМ, зчеплення, обслуговування коробки передач.</p>
+          <div class="price">від [ЦІНА] ₴</div>
+        </article>
+        <article class="card">
+          <h3 class="display">Планове ТО</h3>
+          <p>Олива, фільтри, свічки, технічні рідини. Обслуговуємо за регламентом виробника вашого авто.</p>
+          <div class="price">від [ЦІНА] ₴</div>
+        </article>
+        <article class="card">
+          <h3 class="display">Гальмівна система</h3>
+          <p>Колодки, диски, супорти, заміна гальмівної рідини та прокачування системи.</p>
+          <div class="price">від [ЦІНА] ₴</div>
+        </article>
+        <article class="card">
+          <h3 class="display">Розвал-сходження і шини</h3>
+          <p>Регулювання кутів коліс, шиномонтаж, балансування, сезонна заміна гуми.</p>
+          <div class="price">від [ЦІНА] ₴</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dark-band" id="etapy">
+    <div class="w">
+      <div class="sec-head"><h2 class="display">Як ми працюємо</h2></div>
+      <div class="steps">
+        <div class="step"><b>1</b><h3>Запис</h3><p>Залиште заявку на сайті або зателефонуйте. Підберемо зручний час візиту.</p></div>
+        <div class="step"><b>2</b><h3>Діагностика</h3><p>Оглядаємо авто та пояснюємо простою мовою, що знайшли і чому це важливо.</p></div>
+        <div class="step"><b>3</b><h3>Кошторис</h3><p>Називаємо вартість робіт і запчастин. Без вашого погодження нічого не робимо.</p></div>
+        <div class="step"><b>4</b><h3>Ремонт і видача</h3><p>Виконуємо роботу, показуємо замінені деталі й видаємо авто з гарантією.</p></div>
+      </div>
+      <div class="promises">
+        <div class="promise"><i aria-hidden="true"></i><div><strong>Кошторис до початку робіт</strong><p>Ви знаєте суму наперед і самі вирішуєте, що ремонтувати зараз.</p></div></div>
+        <div class="promise"><i aria-hidden="true"></i><div><strong>Старі деталі повертаємо вам</strong><p>Можна перевірити, що заміна справді відбулась.</p></div></div>
+        <div class="promise"><i aria-hidden="true"></i><div><strong>Гарантія на роботи — [ТЕРМІН]</strong><p>Умови гарантії фіксуємо в акті виконаних робіт.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="symptomy">
+    <div class="w">
+      <div class="sec-head">
+        <h2 class="display">Коли пора до майстра</h2>
+        <p>Якщо впізнали свою ситуацію, не чекайте поломки на дорозі. Ось що ми перевіряємо в таких випадках.</p>
+      </div>
+      <div class="signs">
+        <div class="sign"><strong>Горить Check Engine або ABS</strong><p>Зчитуємо коди помилок і перевіряємо датчики.</p></div>
+        <div class="sign"><strong>Авто тягне вбік, б’є кермо на швидкості</strong><p>Перевіряємо кути коліс, балансування та стан шин.</p></div>
+        <div class="sign"><strong>Скрип або скрегіт під час гальмування</strong><p>Дивимось колодки, диски й гальмівну рідину.</p></div>
+        <div class="sign"><strong>Стукіт у підвісці на нерівностях</strong><p>Оглядаємо амортизатори, важелі та сайлентблоки.</p></div>
+        <div class="sign"><strong>Двигун важко заводиться</strong><p>Перевіряємо акумулятор, свічки та паливну систему.</p></div>
+        <div class="sign"><strong>Калюжа або плями під авто</strong><p>Шукаємо витік оливи, антифризу чи гальмівної рідини.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="book dark-band" id="zapys">
+    <div class="w">
+      <div class="contact" id="kontakty">
+        <div>
+          <h2 class="display">Запис і контакти</h2>
+          <p class="lead">Залиште заявку, і ми передзвонимо, щоб підтвердити час. Або зателефонуйте самі.</p>
+        </div>
+        <div class="facts">
+          <div class="fact"><span>Телефон</span><div class="tel">[+380 XX XXX XX XX]</div></div>
+          <div class="fact"><span>Адреса</span><div>[МІСТО, ВУЛИЦЯ, БУДИНОК]</div></div>
+          <div class="fact"><span>Графік роботи</span><div>[ГОДИНИ РОБОТИ]</div></div>
+          <div class="fact"><span>Viber / Telegram</span><div>[НІК АБО НОМЕР]</div></div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <form id="booking" novalidate>
+          <h3 class="display">Записатися на огляд</h3>
+          <div class="field" id="g-name">
+            <label for="f-name">Ім’я</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required>
+            <div class="err">Вкажіть, як до вас звертатись.</div>
+          </div>
+          <div class="field" id="g-phone">
+            <label for="f-phone">Телефон</label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+            <div class="err">Вкажіть номер телефону, щоб ми могли передзвонити.</div>
+          </div>
+          <div class="field">
+            <label for="f-car">Марка, модель, рік авто</label>
+            <input id="f-car" name="car" type="text">
+          </div>
+          <div class="field">
+            <label for="f-service">Що потрібно зробити</label>
+            <select id="f-service" name="service">
+              <option>Комп’ютерна діагностика</option>
+              <option>Ходова частина</option>
+              <option>Двигун і трансмісія</option>
+              <option>Планове ТО</option>
+              <option>Гальмівна система</option>
+              <option>Розвал-сходження і шини</option>
+              <option>Не знаю, потрібна консультація</option>
+            </select>
+          </div>
+          <button class="btn" type="submit">Записатися</button>
+          <p class="fine">Натискаючи кнопку, ви погоджуєтесь на обробку контактних даних для зв’язку щодо запису.</p>
+        </form>
+        <div class="done" id="done" hidden>
+          <h3 class="display">Заявку прийнято</h3>
+          <p>Ми зателефонуємо, щоб підтвердити день і час візиту.</p>
+          <button class="btn dark" type="button" id="again">Надіслати ще одну</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="w">
+    <span class="brand">Автомайстерня</span>
+    <span>© 2026 [НАЗВА / ФОП]. Усі права захищено.</span>
+    <a href="#top">Нагору</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('booking');
+  var done = document.getElementById('done');
+  var again = document.getElementById('again');
+  function check(id, group) {
+    var ok = document.getElementById(id).value.trim().length > 0;
+    document.getElementById(group).classList.toggle('bad', !ok);
+    return ok;
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var a = check('f-name', 'g-name');
+    var b = check('f-phone', 'g-phone');
+    if (!a || !b) { return; }
+    form.hidden = true;
+    done.hidden = false;
+    done.querySelector('h3').scrollIntoView({ block: 'center' });
+  });
+  again.addEventListener('click', function () {
+    form.reset();
+    done.hidden = true;
+    form.hidden = false;
+  });
+})();
+</script>
+
+</body>
+</html>
